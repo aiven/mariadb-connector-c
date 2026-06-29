@@ -81,7 +81,7 @@
 extern _Atomic(ulong) max_allowed_packet; /* net.c */
 extern _Atomic(ulong) net_buffer_length;  /* net.c */
 
-static MYSQL_PARAMETERS mariadb_internal_parameters= {&max_allowed_packet, &net_buffer_length, 0};
+static MYSQL_PARAMETERS mariadb_internal_parameters= {(unsigned long *)&max_allowed_packet, (unsigned long *)&net_buffer_length, 0};
 static my_bool mysql_client_init=0;
 static void mysql_close_options(MYSQL *mysql);
 extern void release_configuration_dirs();
